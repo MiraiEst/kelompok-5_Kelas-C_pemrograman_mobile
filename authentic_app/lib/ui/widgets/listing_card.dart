@@ -56,7 +56,9 @@ class ListingCard extends ConsumerWidget {
                       ),
                     ),
                     const SizedBox(height: 2),
-                    Row(
+                    // Wrap: the countdown moves to its own line on narrow
+                    // screens / large text instead of overflowing.
+                    Wrap(
                       children: [
                         Text(context.l10n.nBidsPrefix(l.bidCount), style: text.bodySmall),
                         if (l.isActive)
