@@ -20,6 +20,8 @@ import '../widgets/common.dart';
 import '../widgets/status_pill.dart';
 import '../widgets/user_avatar.dart';
 import 'account_screen.dart' show prefOf;
+import '../widgets/brand_form_theme.dart';
+import '../widgets/section_header.dart';
 
 // ============================================================================
 // My listings (Active / Sold / Unsold / Ended) with Relist / End
@@ -66,8 +68,8 @@ class _MyListingsScreenState extends ConsumerState<MyListingsScreen> {
   @override
   Widget build(BuildContext context) {
     final mine = ref.watch(myListingsProvider);
-    return Scaffold(
-      appBar: AppBar(title: Text(context.l10n.myListings)),
+    return BrandScaffold(
+      appBar: brandAppBar(context, Text(context.l10n.myListings)),
       body: Column(
         children: [
           SizedBox(
@@ -80,6 +82,11 @@ class _MyListingsScreenState extends ConsumerState<MyListingsScreen> {
                   Padding(
                     padding: const EdgeInsets.only(right: 8),
                     child: ChoiceChip(
+                      showCheckmark: false,
+                      labelStyle: TextStyle(
+                        color: _filter == s ? AppColors.onInk : AppColors.ocean,
+                        fontWeight: _filter == s ? FontWeight.w700 : FontWeight.w500,
+                      ),
                       label: Text(
                         '${s.text(context)} '
                         '(${mine.value?.where((l) => l.status == s).length ?? 0})',
@@ -150,10 +157,7 @@ class _ListingRow extends StatelessWidget {
       borderRadius: BorderRadius.circular(AppRadius.card),
       child: Container(
         padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(
-          border: Border.all(color: AppColors.line),
-          borderRadius: BorderRadius.circular(AppRadius.card),
-        ),
+        decoration: brandCardDecoration(),
         child: Row(
           children: [
             ListingImage(
@@ -167,7 +171,10 @@ class _ListingRow extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(l.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: AppText.small),
-                  Text((l.finalPrice ?? l.currentPrice).toRupiah(), style: AppText.price),
+                  Text(
+                    (l.finalPrice ?? l.currentPrice).toRupiah(),
+                    style: AppText.price.copyWith(color: AppColors.brand),
+                  ),
                   Text(
                     context.l10n.bidsWatching(l.bidCount, l.watcherCount),
                     style: AppText.caption,
@@ -194,9 +201,10 @@ class OrdersListScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final orders = ref.watch(toShip ? mySalesProvider : myPurchasesProvider);
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(toShip ? context.l10n.ordersToShip : context.l10n.purchasesAndOrders),
+    return BrandScaffold(
+      appBar: brandAppBar(
+        context,
+        Text(toShip ? context.l10n.ordersToShip : context.l10n.purchasesAndOrders),
       ),
       body: switch (orders) {
         AsyncValue(:final value?) => () {
@@ -241,10 +249,7 @@ class _OrderRow extends StatelessWidget {
       borderRadius: BorderRadius.circular(AppRadius.card),
       child: Container(
         padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(
-          border: Border.all(color: AppColors.line),
-          borderRadius: BorderRadius.circular(AppRadius.card),
-        ),
+        decoration: brandCardDecoration(),
         child: Row(
           children: [
             ListingImage(
@@ -264,7 +269,7 @@ class _OrderRow extends StatelessWidget {
                 ],
               ),
             ),
-            const Icon(Icons.chevron_right, color: AppColors.muted),
+            const Icon(Icons.chevron_right, color: AppColors.oceanLight),
           ],
         ),
       ),
@@ -330,8 +335,8 @@ class _PayoutScreenState extends ConsumerState<PayoutScreen> {
     final saved = current.value;
     final showForm = _editing || (current.hasValue && saved == null);
 
-    return Scaffold(
-      appBar: AppBar(title: Text(context.l10n.payoutAccount)),
+    return BrandScaffold(
+      appBar: brandAppBar(context, Text(context.l10n.payoutAccount)),
       body: current.isLoading && !current.hasValue
           ? const Center(child: CircularProgressIndicator())
           : ListView(
@@ -342,20 +347,21 @@ class _PayoutScreenState extends ConsumerState<PayoutScreen> {
                 if (!showForm && saved != null) ...[
                   Container(
                     padding: const EdgeInsets.all(14),
-                    decoration: BoxDecoration(
-                      border: Border.all(color: AppColors.line),
-                      borderRadius: BorderRadius.circular(AppRadius.card),
-                    ),
+                    decoration: brandCardDecoration(),
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(saved.masked, style: AppText.sectionTitle),
+                        Text(
+                          saved.masked,
+                          style: AppText.sectionTitle.copyWith(color: AppColors.ocean),
+                        ),
                         Text(saved.accountHolder, style: AppText.meta),
                       ],
                     ),
                   ),
                   const SizedBox(height: 16),
                   SecondaryButton(
+                    color: AppColors.ocean,
                     label: context.l10n.changeAccount,
                     onPressed: () => setState(() {
                       _editing = true;
@@ -370,8 +376,8 @@ class _PayoutScreenState extends ConsumerState<PayoutScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.stretch,
                       children: [
-                        Text(context.l10n.bank, style: AppText.fieldLabel),
-                        const SizedBox(height: 6),
+                        Text(context.l10n.bank, style: brandFieldLabel),
+                        const SizedBox(height: 8),
                         DropdownButtonFormField<String>(
                           initialValue: _bank,
                           hint: Text(context.l10n.chooseYourBank),
@@ -401,7 +407,12 @@ class _PayoutScreenState extends ConsumerState<PayoutScreen> {
                               : null,
                         ),
                         const SizedBox(height: 24),
-                        PrimaryButton(label: context.l10n.save, loading: _busy, onPressed: _save),
+                        PrimaryButton(
+                          color: AppColors.ocean,
+                          label: context.l10n.save,
+                          loading: _busy,
+                          onPressed: _save,
+                        ),
                       ],
                     ),
                   ),
@@ -430,8 +441,8 @@ class NotificationSettingsScreen extends ConsumerWidget {
       }
     }
 
-    return Scaffold(
-      appBar: AppBar(title: Text(context.l10n.notificationSettings)),
+    return BrandScaffold(
+      appBar: brandAppBar(context, Text(context.l10n.notificationSettings)),
       body: ListView(
         padding: const EdgeInsets.symmetric(vertical: 8),
         children: [
@@ -443,7 +454,15 @@ class NotificationSettingsScreen extends ConsumerWidget {
                 const Expanded(child: SizedBox()),
                 SizedBox(
                   width: 64,
-                  child: Center(child: Text(context.l10n.push, style: AppText.groupLabel)),
+                  child: Center(
+                    child: Text(
+                      context.l10n.push,
+                      style: AppText.groupLabel.copyWith(
+                        color: AppColors.brandBright,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
                 ),
               ],
             ),
@@ -453,11 +472,11 @@ class NotificationSettingsScreen extends ConsumerWidget {
               constraints: const BoxConstraints(minHeight: 56),
               margin: const EdgeInsets.symmetric(horizontal: 16),
               decoration: const BoxDecoration(
-                border: Border(bottom: BorderSide(color: AppColors.line)),
+                border: Border(bottom: BorderSide(color: AppColors.line, width: 1.5)),
               ),
               child: Row(
                 children: [
-                  Expanded(child: Text(p.text(context))),
+                  Expanded(child: Text(p.text(context), style: const TextStyle(fontSize: 16))),
                   SizedBox(
                     width: 64,
                     child: Switch(
@@ -494,8 +513,8 @@ class HelpScreen extends StatelessWidget {
       (l.faqProtectionQ, l.faqProtectionA),
       (l.faqCostQ, l.faqCostA(AppConfig.serviceFeePercent, AppConfig.finalValueFeePercent)),
     ];
-    return Scaffold(
-      appBar: AppBar(title: Text(l.helpTermsPrivacy)),
+    return BrandScaffold(
+      appBar: brandAppBar(context, Text(l.helpTermsPrivacy)),
       body: ListView(
         padding: const EdgeInsets.symmetric(vertical: 8),
         children: [
@@ -508,13 +527,13 @@ class HelpScreen extends StatelessWidget {
             ),
           const SizedBox(height: 16),
           ListTile(
-            title: Text(l.termsOfService),
-            trailing: const Icon(Icons.chevron_right),
+            title: Text(l.termsOfService, style: const TextStyle(fontSize: 16)),
+            trailing: const Icon(Icons.chevron_right, color: AppColors.oceanLight),
             onTap: () => context.push('/legal/terms'),
           ),
           ListTile(
-            title: Text(l.privacyPolicy),
-            trailing: const Icon(Icons.chevron_right),
+            title: Text(l.privacyPolicy, style: const TextStyle(fontSize: 16)),
+            trailing: const Icon(Icons.chevron_right, color: AppColors.oceanLight),
             onTap: () => context.push('/legal/privacy'),
           ),
         ],
@@ -589,8 +608,8 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
   @override
   Widget build(BuildContext context) {
     final u = _user;
-    return Scaffold(
-      appBar: AppBar(title: Text(context.l10n.editProfile)),
+    return BrandScaffold(
+      appBar: brandAppBar(context, Text(context.l10n.editProfile)),
       body: Form(
         key: _form,
         child: ListView(
@@ -633,12 +652,17 @@ class _EditProfileScreenState extends ConsumerState<EditProfileScreen> {
                   : context.l10n.phoneInvalid,
             ),
             const SizedBox(height: 16),
-            Text(context.l10n.email, style: AppText.fieldLabel),
-            const SizedBox(height: 6),
+            Text(context.l10n.email, style: brandFieldLabel),
+            const SizedBox(height: 8),
             Text(u?.email ?? '', style: AppText.meta),
             Text(context.l10n.emailCantChange, style: AppText.caption),
             const SizedBox(height: 24),
-            PrimaryButton(label: context.l10n.save, loading: _busy, onPressed: _save),
+            PrimaryButton(
+              color: AppColors.ocean,
+              label: context.l10n.save,
+              loading: _busy,
+              onPressed: _save,
+            ),
           ],
         ),
       ),

@@ -6,6 +6,9 @@ import '../../providers/providers.dart';
 import '../widgets/common.dart';
 import '../widgets/listing_card.dart';
 import '../../l10n/l10n.dart';
+import '../widgets/brand_form_theme.dart';
+import '../widgets/section_header.dart';
+import '../theme/app_theme.dart';
 
 /// Admin-only moderation screen.
 /// Guarded three times: hidden in the UI, blocked by the router redirect,
@@ -17,14 +20,14 @@ class AdminScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final isAdmin = ref.watch(isAdminProvider);
     if (!isAdmin) {
-      return Scaffold(
+      return BrandScaffold(
         body: EmptyState(icon: Icons.lock, text: context.l10n.adminsOnlyMsg),
       );
     }
     final all = ref.watch(allListingsProvider);
 
-    return Scaffold(
-      appBar: AppBar(title: Text(context.l10n.adminAllListings)),
+    return BrandScaffold(
+      appBar: brandAppBar(context, Text(context.l10n.adminAllListings)),
       body: all.when(
         loading: () => const Center(child: CircularProgressIndicator()),
         error: (e, _) => ErrorText(e),
@@ -52,6 +55,7 @@ class _AdminMenu extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return PopupMenuButton<_AdminAction>(
+      iconColor: AppColors.ocean,
       onSelected: (action) async {
         final repo = ref.read(listingRepositoryProvider);
         final admin = ref.read(currentUserProvider).value;
