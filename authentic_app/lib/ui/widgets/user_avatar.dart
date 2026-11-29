@@ -20,8 +20,8 @@ class UserAvatar extends StatelessWidget {
       image: true,
       child: CircleAvatar(
         radius: size / 2,
-        backgroundColor: AppColors.line,
-        foregroundColor: AppColors.onPrimary,
+        backgroundColor: AppColors.ink,
+        foregroundColor: AppColors.onInk,
         foregroundImage: (url == null || url.isEmpty) ? null : CachedNetworkImageProvider(url),
         child: Text(
           initial,

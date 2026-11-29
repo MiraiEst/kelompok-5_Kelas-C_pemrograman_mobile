@@ -3,15 +3,18 @@ import 'package:flutter/material.dart';
 import '../../l10n/l10n.dart';
 
 import '../theme/app_theme.dart';
-import '../widgets/brand_logo.dart';
 
-/// 72x72 logo placeholder (radius 18) until the brand logo is ready.
-class LogoPlaceholder extends StatelessWidget {
-  const LogoPlaceholder({super.key});
+/// The Authentic "A" brand mark, 72 tall.
+class AppLogo extends StatelessWidget {
+  const AppLogo({super.key, this.height = 72});
+  final double height;
 
   @override
-  Widget build(BuildContext context) =>
-      Semantics(label: 'Authentic', image: true, child: const BrandLogo(size: 56, showName: false));
+  Widget build(BuildContext context) => Semantics(
+    label: 'Authentic',
+    image: true,
+    child: Image.asset('assets/brand/logo_mark.png', height: height, excludeFromSemantics: true),
+  );
 }
 
 /// Centred, scrollable column with 24px padding, max 440 wide.
@@ -51,9 +54,9 @@ class OrDivider extends StatelessWidget {
 }
 
 class AuthHeading extends StatelessWidget {
-  const AuthHeading({super.key, required this.title, required this.subtitle, this.center = true});
+  const AuthHeading({super.key, required this.title, this.subtitle, this.center = true});
   final String title;
-  final String subtitle;
+  final String? subtitle;
   final bool center;
 
   @override
@@ -65,15 +68,17 @@ class AuthHeading extends StatelessWidget {
         child: Text(
           title,
           textAlign: center ? TextAlign.center : TextAlign.start,
-          style: AppText.heading,
+          style: AppText.heading.copyWith(fontSize: 28, color: AppColors.brandBright),
         ),
       ),
-      const SizedBox(height: 6),
-      Text(
-        subtitle,
-        textAlign: center ? TextAlign.center : TextAlign.start,
-        style: AppText.subtitle,
-      ),
+      if (subtitle != null) ...[
+        const SizedBox(height: 4),
+        Text(
+          subtitle!,
+          textAlign: center ? TextAlign.center : TextAlign.start,
+          style: const TextStyle(fontSize: 15, color: AppColors.cyanSoft),
+        ),
+      ],
     ],
   );
 }

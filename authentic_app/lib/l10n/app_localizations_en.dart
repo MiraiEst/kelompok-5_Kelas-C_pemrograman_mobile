@@ -177,7 +177,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String get all => 'All';
 
   @override
-  String get endingSoon => 'Hot deals';
+  String get endingSoon => 'Ending soon';
+
+  @override
+  String get catElectronics => 'Electronics';
+
+  @override
+  String get catFashion => 'Fashion';
+
+  @override
+  String get catAntique => 'Antique';
+
+  @override
+  String get catHobbiesToys => 'Hobbies & Toys';
+
+  @override
+  String get catHome => 'Home';
+
+  @override
+  String get catAutomotive => 'Automotive';
+
+  @override
+  String get catOther => 'Other';
+
+  @override
+  String get hotDeals => 'Hot deals';
 
   @override
   String get allAuctions => 'All auctions';
@@ -1178,6 +1202,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ratedBuyer => 'You rated this buyer. Thanks!';
+
+  @override
+  String get commentHint => 'How was the item and shipping?';
+
+  @override
+  String nStars(int count) {
+    return '$count stars';
+  }
+
+  @override
+  String get addThreeZeros => 'Add three zeros';
 
   @override
   String get comment => 'Comment';
