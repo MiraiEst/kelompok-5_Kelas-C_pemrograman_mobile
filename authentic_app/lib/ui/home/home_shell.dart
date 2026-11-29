@@ -80,7 +80,7 @@ class _NavItem extends StatelessWidget {
     final item = HomeShell._items[index];
     final l = context.l10n;
     final label = [l.navHome, l.navTrending, l.navYourBids, l.navAccount][index];
-    final color = selected ? AppColors.ink : AppColors.muted;
+    final color = selected ? AppColors.primary : AppColors.muted;
     return Semantics(
       button: true,
       selected: selected,
@@ -91,9 +91,8 @@ class _NavItem extends StatelessWidget {
         child: Column(
           children: [
             Container(
-              height: AppSizes.indicator,
-              width: 40,
-              color: selected ? AppColors.ink : Colors.transparent,
+              height: AppSizes.indicator + 1,
+              color: selected ? AppColors.primary : Colors.transparent,
             ),
             const Spacer(),
             Icon(selected ? item.active : item.icon, color: color, size: 26),

@@ -17,7 +17,7 @@ class EndingSoonCard extends ConsumerWidget {
   static const width = 140.0;
 
   /// Row height for the horizontal list at the given text scale.
-  static double height(double textScale) => 104 + 10 + 56 * textScale;
+  static double height(double textScale) => 104 + 14 + 72 * textScale;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -38,8 +38,15 @@ class EndingSoonCard extends ConsumerWidget {
                 width: width,
                 height: 104,
                 borderRadius: BorderRadius.circular(AppRadius.photo),
+                shadow: true,
               ),
               const SizedBox(height: 8),
+              Text(
+                l.title,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: AppText.caption.copyWith(color: AppColors.ink),
+              ),
               Text(l.currentPrice.toRupiah(), style: AppText.price, maxLines: 1),
               const SizedBox(height: 2),
               CountdownText(
@@ -85,6 +92,7 @@ class AuctionGridCard extends ConsumerWidget {
               width: double.infinity,
               height: 130,
               borderRadius: BorderRadius.circular(AppRadius.photo),
+              shadow: true,
             ),
             const SizedBox(height: 8),
             Text(l.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: AppText.small),

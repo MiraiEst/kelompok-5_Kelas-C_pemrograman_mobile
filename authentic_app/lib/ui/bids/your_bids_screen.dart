@@ -175,7 +175,7 @@ class _SummaryBox extends StatelessWidget {
       label: '$label: ${value ?? context.l10n.loading}',
       excludeSemantics: true,
       child: Material(
-        color: AppColors.surface,
+        color: AppColors.brandSoft,
         borderRadius: BorderRadius.circular(AppRadius.input),
         child: InkWell(
           borderRadius: BorderRadius.circular(AppRadius.input),
@@ -185,8 +185,8 @@ class _SummaryBox extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text('${value ?? '–'}', style: AppText.title),
-                Text(label, style: AppText.caption),
+                Text(label, style: AppText.body),
+                Text('${value ?? '–'}', style: AppText.title.copyWith(fontSize: 22)),
               ],
             ),
           ),
@@ -266,8 +266,8 @@ class _BidCard extends StatelessWidget {
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(AppRadius.card),
         side: BorderSide(
-          color: emphasised ? AppColors.ink : AppColors.line,
-          width: emphasised ? 2 : 1,
+          color: emphasised ? AppColors.primary : AppColors.brandSoft,
+          width: emphasised ? 2 : 1.5,
         ),
       ),
       clipBehavior: Clip.antiAlias,
@@ -283,8 +283,9 @@ class _BidCard extends StatelessWidget {
                 children: [
                   ListingImage(
                     url: l.thumbnail,
-                    size: 72,
+                    size: 76,
                     borderRadius: BorderRadius.circular(AppRadius.photoSmall),
+                    shadow: true,
                   ),
                   const SizedBox(width: 12),
                   Expanded(

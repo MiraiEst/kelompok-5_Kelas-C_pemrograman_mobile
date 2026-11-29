@@ -117,27 +117,21 @@ class _RankRow extends ConsumerWidget {
         child: Container(
           constraints: const BoxConstraints(minHeight: 84),
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-          decoration: const BoxDecoration(
-            border: Border(bottom: BorderSide(color: AppColors.line)),
-          ),
           child: Row(
             children: [
               SizedBox(
                 width: 24,
                 child: Text(
                   '$rank',
-                  style: TextStyle(
-                    fontSize: 20,
-                    fontWeight: FontWeight.w700,
-                    color: rank <= 3 ? AppColors.ink : AppColors.muted,
-                  ),
+                  style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: AppColors.ink),
                 ),
               ),
               const SizedBox(width: 8),
               ListingImage(
                 url: l.thumbnail,
-                size: 64,
+                size: 90,
                 borderRadius: BorderRadius.circular(AppRadius.photoSmall),
+                shadow: true,
               ),
               const SizedBox(width: 12),
               Expanded(
@@ -166,7 +160,14 @@ class _RankRow extends ConsumerWidget {
               ),
               if (recent > 0) ...[
                 const SizedBox(width: 8),
-                Text('+$recent', style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
+                Text(
+                  '$recent+',
+                  style: const TextStyle(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                    color: AppColors.primary,
+                  ),
+                ),
               ],
             ],
           ),
@@ -216,15 +217,16 @@ class _HotCategories extends ConsumerWidget {
                 child: Container(
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
-                    border: Border.all(color: AppColors.line),
+                    border: Border.all(color: AppColors.brandSoft, width: 1.5),
                     borderRadius: BorderRadius.circular(AppRadius.card),
                   ),
                   child: Row(
                     children: [
                       ListingImage(
                         url: c.image,
-                        size: 40,
+                        size: 44,
                         borderRadius: BorderRadius.circular(AppRadius.photoSmall),
+                        shadow: true,
                       ),
                       const SizedBox(width: 10),
                       Expanded(

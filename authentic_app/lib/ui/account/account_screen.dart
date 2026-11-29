@@ -197,10 +197,17 @@ class AccountScreen extends ConsumerWidget {
                     ],
                   ),
                 ),
-                IconButton(
-                  tooltip: context.l10n.editProfile,
-                  icon: const Icon(Icons.edit_outlined),
-                  onPressed: () => context.push('/account/edit'),
+                Padding(
+                  padding: const EdgeInsets.only(top: 18),
+                  child: IconButton(
+                    tooltip: context.l10n.editProfile,
+                    style: IconButton.styleFrom(
+                      backgroundColor: AppColors.line,
+                      foregroundColor: AppColors.onPrimary,
+                    ),
+                    icon: const Icon(Icons.edit_outlined, size: 20),
+                    onPressed: () => context.push('/account/edit'),
+                  ),
                 ),
               ],
             ),
@@ -210,7 +217,7 @@ class AccountScreen extends ConsumerWidget {
             padding: const EdgeInsets.fromLTRB(16, 8, 16, 0),
             child: Container(
               decoration: BoxDecoration(
-                border: Border.all(color: AppColors.line),
+                border: Border.all(color: AppColors.brandSoft, width: 1.5),
                 borderRadius: BorderRadius.circular(AppRadius.card),
               ),
               child: IntrinsicHeight(
@@ -320,8 +327,8 @@ class _Stat extends StatelessWidget {
           padding: const EdgeInsets.symmetric(vertical: 14),
           child: Column(
             children: [
-              Text('$value', style: AppText.title),
-              Text(label, style: AppText.caption),
+              Text('$value', style: AppText.title.copyWith(fontSize: 22)),
+              Text(label, style: AppText.caption.copyWith(color: AppColors.ink)),
             ],
           ),
         ),
@@ -353,8 +360,8 @@ class _MenuRow extends StatelessWidget {
     child: InkWell(
       onTap: onTap,
       child: Container(
-        constraints: const BoxConstraints(minHeight: 48),
-        margin: const EdgeInsets.symmetric(horizontal: 16),
+        constraints: const BoxConstraints(minHeight: 52),
+        padding: const EdgeInsets.symmetric(horizontal: 16),
         decoration: const BoxDecoration(
           border: Border(bottom: BorderSide(color: AppColors.line)),
         ),
@@ -364,7 +371,7 @@ class _MenuRow extends StatelessWidget {
               child: Text(
                 label,
                 style: TextStyle(
-                  fontSize: 15,
+                  fontSize: 16,
                   fontWeight: bold ? FontWeight.w700 : FontWeight.w400,
                 ),
               ),

@@ -4,7 +4,7 @@ import 'package:imagi_auction/ui/sell/sell_validation.dart';
 
 void main() {
   test('photos: 1 to 12', () {
-    expect(SellValidation.photos(0), isNotNull);
+    expect(SellValidation.photos(0), isNull); // photos are optional
     expect(SellValidation.photos(1), isNull);
     expect(SellValidation.photos(13), isNotNull);
   });

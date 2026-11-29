@@ -177,7 +177,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get all => 'All';
 
   @override
-  String get endingSoon => 'Ending soon';
+  String get endingSoon => 'Hot deals';
 
   @override
   String get allAuctions => 'All auctions';
@@ -374,7 +374,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get editProfile => 'Edit profile';
 
   @override
-  String get verified => 'Verified';
+  String get verified => 'Verified user';
 
   @override
   String memberSince(int year) {

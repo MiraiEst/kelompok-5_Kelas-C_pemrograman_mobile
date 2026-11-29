@@ -136,7 +136,7 @@ class _OrderBody extends ConsumerWidget {
             padding: const EdgeInsets.all(12),
             decoration: BoxDecoration(
               color: AppColors.surface,
-              border: Border.all(color: AppColors.ink, width: 2),
+              border: Border.all(color: AppColors.primary, width: 2),
               borderRadius: BorderRadius.circular(AppRadius.input),
             ),
             child: Text(
@@ -352,7 +352,7 @@ class _Step extends StatelessWidget {
       _StepState.done => Container(
         width: 24,
         height: 24,
-        decoration: const BoxDecoration(color: AppColors.ink, shape: BoxShape.circle),
+        decoration: const BoxDecoration(color: AppColors.primary, shape: BoxShape.circle),
         child: const Icon(Icons.check, size: 16, color: AppColors.onInk),
       ),
       _StepState.current => Container(
@@ -361,7 +361,7 @@ class _Step extends StatelessWidget {
         decoration: BoxDecoration(
           color: AppColors.background,
           shape: BoxShape.circle,
-          border: Border.all(color: AppColors.ink, width: 3),
+          border: Border.all(color: AppColors.primary, width: 3),
         ),
       ),
       _StepState.upcoming => Container(
@@ -393,7 +393,7 @@ class _Step extends StatelessWidget {
                       width: 2,
                       constraints: const BoxConstraints(minHeight: 24),
                       color: state == _StepState.done && (nextDone || state == _StepState.done)
-                          ? AppColors.ink
+                          ? AppColors.primary
                           : AppColors.line,
                     ),
                   ),

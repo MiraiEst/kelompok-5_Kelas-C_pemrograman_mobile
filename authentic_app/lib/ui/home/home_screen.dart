@@ -8,6 +8,7 @@ import '../../l10n/l10n.dart';
 import '../../providers/providers.dart';
 import '../theme/app_theme.dart';
 import '../widgets/auction_cards.dart';
+import '../widgets/brand_logo.dart';
 import '../widgets/common.dart';
 import '../widgets/section_header.dart';
 
@@ -82,7 +83,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               const SliverToBoxAdapter(child: _Header()),
               SliverToBoxAdapter(
                 child: Padding(
-                  padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
+                  padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
                   child: _SearchBox(controller: _search, onChanged: _onSearch),
                 ),
               ),
@@ -162,14 +163,20 @@ class _Header extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final unread = ref.watch(unreadCountProvider);
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 8, 8, 8),
+    // Light-blue band with the logo, as in the mobile design.
+    return Container(
+      color: AppColors.headerTint,
+      padding: const EdgeInsets.fromLTRB(14, 10, 8, 10),
       child: Row(
         children: [
           Expanded(
             child: Semantics(
               header: true,
-              child: const Text('Authentic', style: AppText.title),
+              child: const Align(
+                alignment: Alignment.centerLeft,
+                // Shrinks instead of overflowing with large system fonts.
+                child: FittedBox(fit: BoxFit.scaleDown, child: BrandLogo()),
+              ),
             ),
           ),
           IconButton(
@@ -180,7 +187,7 @@ class _Header extends ConsumerWidget {
             icon: Badge(
               isLabelVisible: unread > 0,
               label: Text(unread > 99 ? '99+' : '$unread'),
-              child: const Icon(Icons.notifications_none),
+              child: const Icon(Icons.notifications_none, color: AppColors.primary, size: 28),
             ),
           ),
         ],
@@ -198,7 +205,7 @@ class _SearchBox extends StatelessWidget {
   Widget build(BuildContext context) {
     const pill = OutlineInputBorder(
       borderRadius: BorderRadius.all(Radius.circular(AppRadius.pill)),
-      borderSide: BorderSide(color: AppColors.inputBorder),
+      borderSide: BorderSide(color: AppColors.inputBorder, width: 1.5),
     );
     return TextField(
       controller: controller,
@@ -211,7 +218,9 @@ class _SearchBox extends StatelessWidget {
         contentPadding: const EdgeInsets.symmetric(vertical: 12),
         border: pill,
         enabledBorder: pill,
-        focusedBorder: pill.copyWith(borderSide: const BorderSide(color: AppColors.ink, width: 2)),
+        focusedBorder: pill.copyWith(
+          borderSide: const BorderSide(color: AppColors.primary, width: 2),
+        ),
       ),
     );
   }
@@ -266,7 +275,7 @@ class _EndingSoon extends ConsumerWidget {
       children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 12, 8, 4),
-          child: SectionHeader(context.l10n.endingSoon, onSeeAll: () => context.go('/trending')),
+          child: SectionHeader(context.l10n.endingSoon),
         ),
         SizedBox(
           height: EndingSoonCard.height(scale),

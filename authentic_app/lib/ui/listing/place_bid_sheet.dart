@@ -207,7 +207,7 @@ class _PlaceBidSheetState extends ConsumerState<PlaceBidSheet> {
                 constraints: const BoxConstraints(minHeight: 56),
                 enabledBorder: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(AppRadius.input),
-                  borderSide: const BorderSide(color: AppColors.ink, width: 2),
+                  borderSide: const BorderSide(color: AppColors.primary, width: 2),
                 ),
                 helperText: error == null ? helper : null,
                 errorText: error,

@@ -24,7 +24,7 @@ class SegmentedTabs<T> extends StatelessWidget {
       constraints: const BoxConstraints(minHeight: AppSizes.touchTarget),
       padding: const EdgeInsets.all(2),
       decoration: BoxDecoration(
-        border: Border.all(color: AppColors.inputBorder),
+        border: Border.all(color: AppColors.inputBorder, width: 1.5),
         borderRadius: BorderRadius.circular(AppRadius.input),
       ),
       child: Row(
@@ -43,7 +43,7 @@ class SegmentedTabs<T> extends StatelessWidget {
                     alignment: Alignment.center,
                     padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
                     decoration: BoxDecoration(
-                      color: v == selected ? AppColors.ink : Colors.transparent,
+                      color: v == selected ? AppColors.primary : Colors.transparent,
                       borderRadius: BorderRadius.circular(AppRadius.input - 2),
                     ),
                     child: Text(
@@ -51,7 +51,7 @@ class SegmentedTabs<T> extends StatelessWidget {
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 13,
-                        color: v == selected ? AppColors.onInk : AppColors.ink,
+                        color: v == selected ? AppColors.onPrimary : AppColors.ink,
                         fontWeight: v == selected ? FontWeight.w700 : FontWeight.w500,
                       ),
                     ),

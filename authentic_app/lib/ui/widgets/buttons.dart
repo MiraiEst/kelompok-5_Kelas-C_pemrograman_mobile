@@ -26,7 +26,7 @@ class PrimaryButton extends StatelessWidget {
       label: label,
       icon: icon,
       loading: loading,
-      color: AppColors.onInk,
+      color: AppColors.onPrimary,
     );
     final button = FilledButton(onPressed: loading ? null : onPressed, child: child);
     return expand ? SizedBox(width: double.infinity, child: button) : button;
@@ -56,7 +56,12 @@ class SecondaryButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final child = _ButtonContent(label: label, icon: icon, loading: loading, color: AppColors.ink);
+    final child = _ButtonContent(
+      label: label,
+      icon: icon,
+      loading: loading,
+      color: AppColors.primary,
+    );
     Widget button = OutlinedButton(
       onPressed: loading ? null : onPressed,
       style: dashed ? OutlinedButton.styleFrom(side: BorderSide.none) : null,
@@ -64,7 +69,7 @@ class SecondaryButton extends StatelessWidget {
     );
     if (dashed) {
       button = CustomPaint(
-        painter: const DashedBorderPainter(radius: AppRadius.button, color: AppColors.ink),
+        painter: const DashedBorderPainter(radius: AppRadius.button, color: AppColors.primary),
         child: button,
       );
     }

@@ -17,7 +17,7 @@ enum SellError {
 /// Each returns null when the value is fine.
 abstract final class SellValidation {
   static SellError? photos(int count) {
-    if (count < 1) return SellError.noPhotos;
+    // Photos are optional for now (noPhotos kept for when they become required).
     if (count > AppConfig.maxPhotos) return SellError.tooManyPhotos;
     return null;
   }

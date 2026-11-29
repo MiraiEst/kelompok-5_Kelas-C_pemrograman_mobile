@@ -1,8 +1,25 @@
 import 'package:flutter/material.dart';
 
-/// Every colour used by the app. The wireframe is grayscale; swap these
-/// values for the brand palette later without touching any widget.
+/// Every colour used by the app (brand palette from the mobile UI design).
 abstract final class AppColors {
+  /// Brand teal: filled buttons, selected states, pills, section titles.
+  static const primary = Color(0xFF036786);
+
+  /// Text and icons on top of [primary].
+  static const onPrimary = Color(0xFFFFFFFF);
+
+  /// Bright blue page titles ("Your bids", "Trending") and the logo stripe.
+  static const titleAccent = Color(0xFF1DC3FF);
+
+  /// Light teal: card borders, summary boxes, soft pills.
+  static const brandSoft = Color(0xFFCDE1E7);
+
+  /// Home header band.
+  static const headerTint = Color(0xFFDEFAFF);
+
+  /// Floating "Sell" button.
+  static const sellAccent = Color(0xFF1991EA);
+
   /// Primary ink: text, filled buttons, selected states.
   static const ink = Color(0xFF1F1F1F);
 
@@ -22,7 +39,7 @@ abstract final class AppColors {
   static const surface = Color(0xFFF3F3F3);
 
   /// Soft pills.
-  static const soft = Color(0xFFE6E6E6);
+  static const soft = brandSoft;
 
   /// Screen background.
   static const background = Color(0xFFFFFFFF);
