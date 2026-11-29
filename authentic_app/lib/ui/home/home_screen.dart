@@ -67,15 +67,23 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     const pad = EdgeInsets.symmetric(horizontal: AppSizes.screenPadding);
 
     return Scaffold(
-      floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => context.push('/sell'),
-        backgroundColor: AppColors.action,
-        foregroundColor: AppColors.onInk,
-        elevation: 0,
-        extendedPadding: const EdgeInsets.symmetric(horizontal: 32),
-        extendedTextStyle: const TextStyle(fontSize: 26, fontWeight: FontWeight.w700),
-        label: Text(context.l10n.sell),
-        tooltip: context.l10n.sellAnItem,
+      // Compact pill: 44 tall (the minimum touch target), 18px label.
+      floatingActionButton: Theme(
+        data: Theme.of(context).copyWith(
+          floatingActionButtonTheme: Theme.of(context).floatingActionButtonTheme.copyWith(
+            extendedSizeConstraints: const BoxConstraints.tightFor(height: AppSizes.touchTarget),
+          ),
+        ),
+        child: FloatingActionButton.extended(
+          onPressed: () => context.push('/sell'),
+          backgroundColor: AppColors.action,
+          foregroundColor: AppColors.onInk,
+          elevation: 0,
+          extendedPadding: const EdgeInsets.symmetric(horizontal: 20),
+          extendedTextStyle: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700),
+          label: Text(context.l10n.sell),
+          tooltip: context.l10n.sellAnItem,
+        ),
       ),
       body: SafeArea(
         child: RefreshIndicator(
