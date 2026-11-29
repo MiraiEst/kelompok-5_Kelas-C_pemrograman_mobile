@@ -76,6 +76,14 @@
   "searchAuctions": "Search auctions",
   "all": "All",
   "endingSoon": "Ending soon",
+  "catElectronics": "Electronics",
+  "catFashion": "Fashion",
+  "catAntique": "Antique",
+  "catHobbiesToys": "Hobbies & Toys",
+  "catHome": "Home",
+  "catAutomotive": "Automotive",
+  "catOther": "Other",
+  "hotDeals": "Hot deals",
   "allAuctions": "All auctions",
   "noActiveAuctions": "No active auctions yet",
   "noEndingSoon": "No auctions ending soon.",
@@ -185,7 +193,7 @@
   "helpTermsPrivacy": "Help, terms & privacy",
   "deleteAccount": "Delete account",
   "editProfile": "Edit profile",
-  "verified": "Verified",
+  "verified": "Verified user",
   "memberSince": "Member since {year}",
   "@memberSince": {
     "placeholders": {
@@ -274,7 +282,7 @@
   "faqReserveQ": "What is a reserve price?",
   "faqReserveA": "A hidden minimum set by the seller. If bidding ends below it, the item does not sell. The listing shows \"Reserve met\" once a bid reaches it.",
   "faqProtectionQ": "What is buyer protection?",
-  "faqProtectionA": "Your payment is held by Imagi Auction and only released to the seller after you confirm delivery. If the item does not arrive or is not as described, use \"Report a problem\" on the order.",
+  "faqProtectionA": "Your payment is held by Authentic and only released to the seller after you confirm delivery. If the item does not arrive or is not as described, use \"Report a problem\" on the order.",
   "faqCostQ": "What does it cost?",
   "faqCostA": "Buyers pay the winning price, shipping and a service fee of {service}% (max Rp 10.000). Sellers pay a final value fee of {fee}% of the sale price.",
   "@faqCostA": {
@@ -348,7 +356,7 @@
   "payQris": "QRIS",
   "payQrisDetail": "Scan with any banking or e-wallet app",
   "payEWallet": "E-wallet",
-  "heldNote": "Your money is held by Imagi Auction and only released to the seller after you confirm delivery.",
+  "heldNote": "Your money is held by Authentic and only released to the seller after you confirm delivery.",
   "winningPrice": "Winning price",
   "shipping": "Shipping",
   "serviceFee": "Service fee",
@@ -449,7 +457,7 @@
     }
   },
   "description": "Description",
-  "shareText": "{title} · {price} on Imagi Auction",
+  "shareText": "{title} · {price} on Authentic",
   "@shareText": {
     "placeholders": {
       "title": {
@@ -702,6 +710,10 @@
   "rateBuyer": "Rate the buyer",
   "ratedSeller": "You rated this seller. Thanks!",
   "ratedBuyer": "You rated this buyer. Thanks!",
+  "commentHint": "How was the item and shipping?",
+  "nStars": "{count} stars",
+  "@nStars": {"placeholders": {"count": {"type": "int"}}},
+  "addThreeZeros": "Add three zeros",
   "comment": "Comment",
   "sendRating": "Send rating",
   "buyerFallback": "buyer",

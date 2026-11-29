@@ -67,3 +67,60 @@ class PageHeading extends StatelessWidget {
     ),
   );
 }
+
+/// Big cyan page title at the top of a tab ("Trending", "Your bids").
+class BrandPageTitle extends StatelessWidget {
+  const BrandPageTitle(this.text, {super.key});
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.fromLTRB(16, 24, 16, 16),
+    child: Semantics(
+      header: true,
+      child: Text(
+        text,
+        style: const TextStyle(
+          fontSize: 28,
+          fontWeight: FontWeight.w700,
+          color: AppColors.brandIcon,
+        ),
+      ),
+    ),
+  );
+}
+
+/// Bold teal section title ("Hot categories").
+class BrandSectionTitle extends StatelessWidget {
+  const BrandSectionTitle(this.text, {super.key});
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Semantics(
+    header: true,
+    child: Text(
+      text,
+      style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700, color: AppColors.brand),
+    ),
+  );
+}
+
+/// App bar for detail screens: ocean bold title, pale back chevron and a
+/// hairline under it (Checkout, Order).
+AppBar brandAppBar(BuildContext context, Widget title) => AppBar(
+  leading: Navigator.of(context).canPop()
+      ? IconButton(
+          tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+          icon: const Icon(Icons.arrow_back_ios_new, color: AppColors.oceanLight),
+          onPressed: () => Navigator.of(context).maybePop(),
+        )
+      : null,
+  title: DefaultTextStyle.merge(
+    style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: AppColors.ocean),
+    child: title,
+  ),
+  bottom: const PreferredSize(
+    preferredSize: Size.fromHeight(1.5),
+    child: Divider(height: 1.5, thickness: 1.5, color: AppColors.line),
+  ),
+);
