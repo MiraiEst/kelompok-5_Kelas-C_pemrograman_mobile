@@ -178,7 +178,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get all => 'Semua';
 
   @override
-  String get endingSoon => 'Segera berakhir';
+  String get endingSoon => 'Penawaran menarik';
 
   @override
   String get allAuctions => 'Semua lelang';
@@ -376,7 +376,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get editProfile => 'Ubah profil';
 
   @override
-  String get verified => 'Terverifikasi';
+  String get verified => 'Pengguna terverifikasi';
 
   @override
   String memberSince(int year) {

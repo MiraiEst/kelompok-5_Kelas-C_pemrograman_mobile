@@ -357,7 +357,7 @@ class _StatusBanner extends ConsumerWidget {
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(
           color: AppColors.surface,
-          border: Border.all(color: AppColors.ink, width: 2),
+          border: Border.all(color: AppColors.primary, width: 2),
           borderRadius: BorderRadius.circular(AppRadius.input),
         ),
         child: Column(

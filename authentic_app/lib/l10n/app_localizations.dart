@@ -420,7 +420,7 @@ abstract class AppLocalizations {
   /// No description provided for @endingSoon.
   ///
   /// In en, this message translates to:
-  /// **'Ending soon'**
+  /// **'Hot deals'**
   String get endingSoon;
 
   /// No description provided for @allAuctions.
@@ -786,7 +786,7 @@ abstract class AppLocalizations {
   /// No description provided for @verified.
   ///
   /// In en, this message translates to:
-  /// **'Verified'**
+  /// **'Verified user'**
   String get verified;
 
   /// No description provided for @memberSince.

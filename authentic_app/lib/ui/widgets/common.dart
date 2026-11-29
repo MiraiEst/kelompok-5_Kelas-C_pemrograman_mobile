@@ -20,9 +20,13 @@ class ListingImage extends StatelessWidget {
     this.fit = BoxFit.cover,
     this.borderRadius,
     this.semanticLabel,
+    this.shadow = false,
   });
 
   final String? url;
+
+  /// Soft drop shadow under the photo (cards in the mobile design).
+  final bool shadow;
 
   /// Square size (shortcut for width = height = size).
   final double? size;
@@ -62,6 +66,18 @@ class ListingImage extends StatelessWidget {
           );
     final r = borderRadius;
     if (r != null) image = ClipRRect(borderRadius: r, child: image);
+    if (shadow) {
+      image = DecoratedBox(
+        decoration: BoxDecoration(
+          color: AppColors.background,
+          borderRadius: r,
+          boxShadow: const [
+            BoxShadow(color: AppColors.shadow, blurRadius: 4, offset: Offset(1, 2)),
+          ],
+        ),
+        child: image,
+      );
+    }
     return image;
   }
 }

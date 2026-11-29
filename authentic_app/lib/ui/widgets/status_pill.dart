@@ -13,16 +13,16 @@ class StatusPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final (bg, fg, border) = switch (variant) {
-      PillVariant.filled => (AppColors.ink, AppColors.onInk, AppColors.ink),
-      PillVariant.outlined => (AppColors.background, AppColors.ink, AppColors.ink),
-      PillVariant.soft => (AppColors.soft, AppColors.ink, AppColors.soft),
+      PillVariant.filled => (AppColors.primary, AppColors.onPrimary, AppColors.primary),
+      PillVariant.outlined => (AppColors.background, AppColors.primary, AppColors.primary),
+      PillVariant.soft => (AppColors.soft, AppColors.primary, AppColors.soft),
     };
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 3),
       decoration: BoxDecoration(
         color: bg,
-        border: Border.all(color: border),
-        borderRadius: BorderRadius.circular(AppRadius.pill),
+        border: Border.all(color: border, width: 1.5),
+        borderRadius: BorderRadius.circular(3),
       ),
       child: Text(label.toUpperCase(), style: AppText.pill.copyWith(color: fg)),
     );

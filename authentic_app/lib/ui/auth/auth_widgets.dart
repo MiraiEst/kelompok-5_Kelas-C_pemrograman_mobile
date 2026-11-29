@@ -3,22 +3,15 @@ import 'package:flutter/material.dart';
 import '../../l10n/l10n.dart';
 
 import '../theme/app_theme.dart';
+import '../widgets/brand_logo.dart';
 
 /// 72x72 logo placeholder (radius 18) until the brand logo is ready.
 class LogoPlaceholder extends StatelessWidget {
   const LogoPlaceholder({super.key});
 
   @override
-  Widget build(BuildContext context) => Semantics(
-    label: 'Authentic',
-    image: true,
-    child: Container(
-      width: 72,
-      height: 72,
-      decoration: BoxDecoration(color: AppColors.ink, borderRadius: BorderRadius.circular(18)),
-      child: const Icon(Icons.gavel, color: AppColors.onInk, size: 36),
-    ),
-  );
+  Widget build(BuildContext context) =>
+      Semantics(label: 'Authentic', image: true, child: const BrandLogo(size: 56, showName: false));
 }
 
 /// Centred, scrollable column with 24px padding, max 440 wide.

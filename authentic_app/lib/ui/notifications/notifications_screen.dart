@@ -241,13 +241,13 @@ class NotificationTile extends StatelessWidget {
                   height: 40,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: unread ? AppColors.ink : AppColors.background,
+                    color: unread ? AppColors.primary : AppColors.background,
                     border: Border.all(color: AppColors.ink),
                   ),
                   child: Icon(
                     notificationIcon(n.type),
                     size: 20,
-                    color: unread ? AppColors.onInk : AppColors.ink,
+                    color: unread ? AppColors.onPrimary : AppColors.primary,
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -274,7 +274,10 @@ class NotificationTile extends StatelessWidget {
                     margin: const EdgeInsets.only(left: 8, top: 4),
                     width: 10,
                     height: 10,
-                    decoration: const BoxDecoration(color: AppColors.ink, shape: BoxShape.circle),
+                    decoration: const BoxDecoration(
+                      color: AppColors.primary,
+                      shape: BoxShape.circle,
+                    ),
                   ),
               ],
             ),

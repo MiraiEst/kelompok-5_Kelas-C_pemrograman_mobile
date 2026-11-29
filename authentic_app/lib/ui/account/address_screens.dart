@@ -28,7 +28,7 @@ class AddressCard extends StatelessWidget {
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(AppRadius.card),
         border: Border.all(
-          color: selected ? AppColors.ink : AppColors.line,
+          color: selected ? AppColors.primary : AppColors.line,
           width: selected ? 2 : 1,
         ),
       ),
