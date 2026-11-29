@@ -180,6 +180,30 @@ class AppLocalizationsEn extends AppLocalizations {
   String get endingSoon => 'Ending soon';
 
   @override
+  String get catElectronics => 'Electronics';
+
+  @override
+  String get catFashion => 'Fashion';
+
+  @override
+  String get catAntique => 'Antique';
+
+  @override
+  String get catHobbiesToys => 'Hobbies & Toys';
+
+  @override
+  String get catHome => 'Home';
+
+  @override
+  String get catAutomotive => 'Automotive';
+
+  @override
+  String get catOther => 'Other';
+
+  @override
+  String get hotDeals => 'Hot deals';
+
+  @override
   String get allAuctions => 'All auctions';
 
   @override
@@ -374,7 +398,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get editProfile => 'Edit profile';
 
   @override
-  String get verified => 'Verified';
+  String get verified => 'Verified user';
 
   @override
   String memberSince(int year) {
@@ -552,7 +576,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqProtectionA =>
-      'Your payment is held by Imagi Auction and only released to the seller after you confirm delivery. If the item does not arrive or is not as described, use \"Report a problem\" on the order.';
+      'Your payment is held by Authentic and only released to the seller after you confirm delivery. If the item does not arrive or is not as described, use \"Report a problem\" on the order.';
 
   @override
   String get faqCostQ => 'What does it cost?';
@@ -709,7 +733,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get heldNote =>
-      'Your money is held by Imagi Auction and only released to the seller after you confirm delivery.';
+      'Your money is held by Authentic and only released to the seller after you confirm delivery.';
 
   @override
   String get winningPrice => 'Winning price';
@@ -835,7 +859,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String shareText(String title, String price) {
-    return '$title · $price on Imagi Auction';
+    return '$title · $price on Authentic';
   }
 
   @override
@@ -1178,6 +1202,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ratedBuyer => 'You rated this buyer. Thanks!';
+
+  @override
+  String get commentHint => 'How was the item and shipping?';
+
+  @override
+  String nStars(int count) {
+    return '$count stars';
+  }
+
+  @override
+  String get addThreeZeros => 'Add three zeros';
 
   @override
   String get comment => 'Comment';

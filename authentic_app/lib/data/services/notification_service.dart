@@ -49,7 +49,8 @@ class NotificationService {
 
     await _local.initialize(
       settings: const InitializationSettings(
-        android: AndroidInitializationSettings('@mipmap/ic_launcher'),
+        // White silhouette of the logo: Android draws status-bar icons from alpha only.
+        android: AndroidInitializationSettings('@drawable/ic_notification'),
         iOS: DarwinInitializationSettings(),
       ),
       onDidReceiveNotificationResponse: (response) {
@@ -80,7 +81,7 @@ class NotificationService {
       if (n == null || m.data.containsKey('notificationId')) return;
       show(
         id: m.messageId.hashCode,
-        title: n.title ?? 'Imagi Auction',
+        title: n.title ?? 'Authentic',
         body: n.body ?? '',
         route: _route(m.data),
       );

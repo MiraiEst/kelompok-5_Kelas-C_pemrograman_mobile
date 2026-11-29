@@ -423,6 +423,54 @@ abstract class AppLocalizations {
   /// **'Ending soon'**
   String get endingSoon;
 
+  /// No description provided for @catElectronics.
+  ///
+  /// In en, this message translates to:
+  /// **'Electronics'**
+  String get catElectronics;
+
+  /// No description provided for @catFashion.
+  ///
+  /// In en, this message translates to:
+  /// **'Fashion'**
+  String get catFashion;
+
+  /// No description provided for @catAntique.
+  ///
+  /// In en, this message translates to:
+  /// **'Antique'**
+  String get catAntique;
+
+  /// No description provided for @catHobbiesToys.
+  ///
+  /// In en, this message translates to:
+  /// **'Hobbies & Toys'**
+  String get catHobbiesToys;
+
+  /// No description provided for @catHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get catHome;
+
+  /// No description provided for @catAutomotive.
+  ///
+  /// In en, this message translates to:
+  /// **'Automotive'**
+  String get catAutomotive;
+
+  /// No description provided for @catOther.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get catOther;
+
+  /// No description provided for @hotDeals.
+  ///
+  /// In en, this message translates to:
+  /// **'Hot deals'**
+  String get hotDeals;
+
   /// No description provided for @allAuctions.
   ///
   /// In en, this message translates to:
@@ -786,7 +834,7 @@ abstract class AppLocalizations {
   /// No description provided for @verified.
   ///
   /// In en, this message translates to:
-  /// **'Verified'**
+  /// **'Verified user'**
   String get verified;
 
   /// No description provided for @memberSince.
@@ -1116,7 +1164,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqProtectionA.
   ///
   /// In en, this message translates to:
-  /// **'Your payment is held by Imagi Auction and only released to the seller after you confirm delivery. If the item does not arrive or is not as described, use \"Report a problem\" on the order.'**
+  /// **'Your payment is held by Authentic and only released to the seller after you confirm delivery. If the item does not arrive or is not as described, use \"Report a problem\" on the order.'**
   String get faqProtectionA;
 
   /// No description provided for @faqCostQ.
@@ -1416,7 +1464,7 @@ abstract class AppLocalizations {
   /// No description provided for @heldNote.
   ///
   /// In en, this message translates to:
-  /// **'Your money is held by Imagi Auction and only released to the seller after you confirm delivery.'**
+  /// **'Your money is held by Authentic and only released to the seller after you confirm delivery.'**
   String get heldNote;
 
   /// No description provided for @winningPrice.
@@ -1626,7 +1674,7 @@ abstract class AppLocalizations {
   /// No description provided for @shareText.
   ///
   /// In en, this message translates to:
-  /// **'{title} · {price} on Imagi Auction'**
+  /// **'{title} · {price} on Authentic'**
   String shareText(String title, String price);
 
   /// No description provided for @photoOf.
@@ -2228,6 +2276,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You rated this buyer. Thanks!'**
   String get ratedBuyer;
+
+  /// No description provided for @commentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'How was the item and shipping?'**
+  String get commentHint;
+
+  /// No description provided for @nStars.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} stars'**
+  String nStars(int count);
+
+  /// No description provided for @addThreeZeros.
+  ///
+  /// In en, this message translates to:
+  /// **'Add three zeros'**
+  String get addThreeZeros;
 
   /// No description provided for @comment.
   ///
