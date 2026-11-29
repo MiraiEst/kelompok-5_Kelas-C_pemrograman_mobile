@@ -60,3 +60,73 @@ class BrandFormTheme extends StatelessWidget {
     );
   }
 }
+
+/// [BrandFormTheme] plus the other controls on the new-look screens: ocean
+/// text buttons, cyan switches, ocean spinners, cyan expansion tiles.
+class BrandTheme extends StatelessWidget {
+  const BrandTheme({super.key, required this.child});
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final base = Theme.of(context);
+    return Theme(
+      data: base.copyWith(
+        textButtonTheme: TextButtonThemeData(
+          style: TextButton.styleFrom(
+            foregroundColor: AppColors.ocean,
+            textStyle: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
+          ),
+        ),
+        switchTheme: SwitchThemeData(
+          thumbColor: WidgetStateProperty.resolveWith(
+            (s) => s.contains(WidgetState.selected) ? AppColors.onInk : AppColors.navInactive,
+          ),
+          trackColor: WidgetStateProperty.resolveWith(
+            (s) => s.contains(WidgetState.selected) ? AppColors.brandBright : AppColors.softButton,
+          ),
+          trackOutlineColor: WidgetStateProperty.resolveWith(
+            (s) => s.contains(WidgetState.selected) ? AppColors.brandBright : AppColors.outlineSoft,
+          ),
+        ),
+        progressIndicatorTheme: const ProgressIndicatorThemeData(color: AppColors.ocean),
+        expansionTileTheme: const ExpansionTileThemeData(
+          iconColor: AppColors.brandBright,
+          collapsedIconColor: AppColors.ocean,
+          textColor: AppColors.ocean,
+        ),
+        listTileTheme: base.listTileTheme.copyWith(iconColor: AppColors.ocean),
+        popupMenuTheme: base.popupMenuTheme.copyWith(
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(10),
+            side: const BorderSide(color: AppColors.cardBorder, width: 1.5),
+          ),
+        ),
+      ),
+      child: BrandFormTheme(child: child),
+    );
+  }
+}
+
+/// White card with the pale teal 1.5px border used across the new screens.
+BoxDecoration brandCardDecoration({bool selected = false}) => BoxDecoration(
+  color: AppColors.background,
+  borderRadius: BorderRadius.circular(AppRadius.card),
+  border: Border.all(
+    color: selected ? AppColors.brandBright : AppColors.cardBorder,
+    width: selected ? 2 : 1.5,
+  ),
+);
+
+/// A [Scaffold] inside [BrandTheme], for screens that take the new look as a
+/// whole (account sub-pages, addresses, notifications, legal, admin).
+class BrandScaffold extends StatelessWidget {
+  const BrandScaffold({super.key, this.appBar, this.body});
+  final PreferredSizeWidget? appBar;
+  final Widget? body;
+
+  @override
+  Widget build(BuildContext context) => BrandTheme(
+    child: Scaffold(appBar: appBar, body: body),
+  );
+}

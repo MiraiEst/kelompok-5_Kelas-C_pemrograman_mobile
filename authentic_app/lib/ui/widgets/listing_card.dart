@@ -7,6 +7,7 @@ import '../../domain/models/listing.dart';
 import '../../providers/providers.dart';
 import 'common.dart';
 import '../../l10n/l10n.dart';
+import '../theme/app_theme.dart';
 
 class ListingCard extends ConsumerWidget {
   const ListingCard({super.key, required this.listing, this.trailing});
@@ -18,6 +19,12 @@ class ListingCard extends ConsumerWidget {
     final l = listing;
     final text = Theme.of(context).textTheme;
     return Card(
+      elevation: 0,
+      color: AppColors.background,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(AppRadius.card),
+        side: const BorderSide(color: AppColors.cardBorder, width: 1.5),
+      ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: () => context.push('/listing/${l.id}'),
@@ -43,7 +50,10 @@ class ListingCard extends ConsumerWidget {
                     const SizedBox(height: 4),
                     Text(
                       (l.finalPrice ?? l.currentPrice).toRupiah(),
-                      style: text.titleMedium?.copyWith(fontWeight: FontWeight.bold),
+                      style: text.titleMedium?.copyWith(
+                        fontWeight: FontWeight.bold,
+                        color: AppColors.brand,
+                      ),
                     ),
                     const SizedBox(height: 2),
                     Row(
