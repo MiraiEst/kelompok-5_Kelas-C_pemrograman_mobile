@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import '../../core/config.dart';
 import '../../l10n/l10n.dart';
 import '../theme/app_theme.dart';
+import '../widgets/brand_form_theme.dart';
+import '../widgets/section_header.dart';
 
 /// Which legal page to show. Opened at /legal/terms and /legal/privacy,
 /// which also work while signed out (linked from the register screen).
@@ -27,8 +29,11 @@ class LegalScreen extends StatelessWidget {
       LegalDoc.terms => id ? _termsId : _termsEn,
       LegalDoc.privacy => id ? _privacyId : _privacyEn,
     };
-    return Scaffold(
-      appBar: AppBar(title: Text(doc == LegalDoc.terms ? l10n.termsOfService : l10n.privacyPolicy)),
+    return BrandScaffold(
+      appBar: brandAppBar(
+        context,
+        Text(doc == LegalDoc.terms ? l10n.termsOfService : l10n.privacyPolicy),
+      ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 32),
         children: [
@@ -36,7 +41,14 @@ class LegalScreen extends StatelessWidget {
           const SizedBox(height: 8),
           for (final (title, body) in sections) ...[
             const SizedBox(height: 16),
-            Text(title, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 16)),
+            Text(
+              title,
+              style: const TextStyle(
+                fontWeight: FontWeight.w700,
+                fontSize: 16,
+                color: AppColors.ocean,
+              ),
+            ),
             const SizedBox(height: 6),
             Text(body, style: AppText.body),
           ],
