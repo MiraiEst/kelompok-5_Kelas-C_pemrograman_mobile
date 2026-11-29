@@ -25,7 +25,7 @@ class SectionHeader extends StatelessWidget {
   );
 }
 
-/// Small uppercase grey group label ("TODAY", "SELLING").
+/// Small uppercase cyan group label ("TODAY", "SELLING").
 class GroupLabel extends StatelessWidget {
   const GroupLabel(this.text, {super.key, this.padding = const EdgeInsets.fromLTRB(16, 20, 16, 8)});
   final String text;
@@ -34,7 +34,16 @@ class GroupLabel extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Padding(
     padding: padding,
-    child: Semantics(header: true, child: Text(text.toUpperCase(), style: AppText.groupLabel)),
+    child: Semantics(
+      header: true,
+      child: Text(
+        text.toUpperCase(),
+        style: AppText.groupLabel.copyWith(
+          color: AppColors.brandBright,
+          fontWeight: FontWeight.w700,
+        ),
+      ),
+    ),
   );
 }
 
@@ -107,14 +116,24 @@ class BrandSectionTitle extends StatelessWidget {
 
 /// App bar for detail screens: ocean bold title, pale back chevron and a
 /// hairline under it (Checkout, Order).
-AppBar brandAppBar(BuildContext context, Widget title) => AppBar(
-  leading: Navigator.of(context).canPop()
+///
+/// [onBack] replaces the default pop (e.g. go home when there is nothing to
+/// pop); [actions] sit on the right in ocean.
+AppBar brandAppBar(
+  BuildContext context,
+  Widget title, {
+  List<Widget>? actions,
+  VoidCallback? onBack,
+}) => AppBar(
+  leading: onBack != null || Navigator.of(context).canPop()
       ? IconButton(
           tooltip: MaterialLocalizations.of(context).backButtonTooltip,
           icon: const Icon(Icons.arrow_back_ios_new, color: AppColors.oceanLight),
-          onPressed: () => Navigator.of(context).maybePop(),
+          onPressed: onBack ?? () => Navigator.of(context).maybePop(),
         )
       : null,
+  actionsIconTheme: const IconThemeData(color: AppColors.ocean),
+  actions: actions,
   title: DefaultTextStyle.merge(
     style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: AppColors.ocean),
     child: title,
