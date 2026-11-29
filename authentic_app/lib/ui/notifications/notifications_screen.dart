@@ -8,6 +8,7 @@ import '../../providers/providers.dart';
 import '../theme/app_theme.dart';
 import '../widgets/common.dart';
 import '../widgets/section_header.dart';
+import '../widgets/brand_form_theme.dart';
 
 IconData notificationIcon(NotificationType t) => switch (t) {
   NotificationType.outbid => Icons.trending_down,
@@ -124,20 +125,21 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
     final all = page.value ?? const <AppNotification>[];
     final hasUnread = all.any((n) => !n.read);
 
-    return Scaffold(
-      appBar: AppBar(
-        leading: IconButton(
-          tooltip: context.l10n.back,
-          icon: const Icon(Icons.arrow_back),
-          onPressed: () => context.canPop() ? context.pop() : context.go('/home'),
-        ),
-        title: Text(context.l10n.notifications),
+    return BrandScaffold(
+      appBar: brandAppBar(
+        context,
+        Text(context.l10n.notifications),
+        onBack: () => context.canPop() ? context.pop() : context.go('/home'),
         actions: [
-          TextButton(
+          // Icon, so the big title is not cut off.
+          IconButton(
+            tooltip: context.l10n.markAllRead,
+            icon: const Icon(Icons.done_all),
+            color: AppColors.ocean,
+            disabledColor: AppColors.oceanLight,
             onPressed: !hasUnread || _uid == null
                 ? null
                 : () => ref.read(userRepositoryProvider).markAllRead(_uid!, all),
-            child: Text(context.l10n.markAllRead),
           ),
           const SizedBox(width: 4),
         ],
@@ -180,7 +182,7 @@ class _NotificationsScreenState extends ConsumerState<NotificationsScreen> {
           key: ValueKey(n.id),
           direction: DismissDirection.endToStart,
           background: Container(
-            color: AppColors.ink,
+            color: AppColors.brand,
             alignment: Alignment.centerRight,
             padding: const EdgeInsets.only(right: 20),
             child: const Icon(Icons.delete_outline, color: AppColors.onInk),
@@ -227,7 +229,7 @@ class NotificationTile extends StatelessWidget {
       label: '${unread ? context.l10n.unreadPrefix : ''}${n.title}. ${n.body}. $when',
       excludeSemantics: true,
       child: Material(
-        color: unread ? AppColors.surface : AppColors.background,
+        color: unread ? AppColors.brandTint : AppColors.background,
         child: InkWell(
           onTap: onTap,
           child: Container(
@@ -241,13 +243,16 @@ class NotificationTile extends StatelessWidget {
                   height: 40,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: unread ? AppColors.ink : AppColors.background,
-                    border: Border.all(color: AppColors.ink),
+                    color: unread ? AppColors.brandBright : AppColors.background,
+                    border: Border.all(
+                      color: unread ? AppColors.brandBright : AppColors.cardBorder,
+                      width: 1.5,
+                    ),
                   ),
                   child: Icon(
                     notificationIcon(n.type),
                     size: 20,
-                    color: unread ? AppColors.onInk : AppColors.ink,
+                    color: unread ? AppColors.onInk : AppColors.ocean,
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -274,7 +279,10 @@ class NotificationTile extends StatelessWidget {
                     margin: const EdgeInsets.only(left: 8, top: 4),
                     width: 10,
                     height: 10,
-                    decoration: const BoxDecoration(color: AppColors.ink, shape: BoxShape.circle),
+                    decoration: const BoxDecoration(
+                      color: AppColors.brandBright,
+                      shape: BoxShape.circle,
+                    ),
                   ),
               ],
             ),
