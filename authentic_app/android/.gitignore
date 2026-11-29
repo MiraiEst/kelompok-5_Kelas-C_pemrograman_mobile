@@ -12,3 +12,9 @@ GeneratedPluginRegistrant.java
 key.properties
 **/*.keystore
 **/*.jks
+
+# Kotlin compiler cache created by the build
+.kotlin/
+
+# JVM crash logs (e.g. Gradle out of memory)
+hs_err_pid*.log

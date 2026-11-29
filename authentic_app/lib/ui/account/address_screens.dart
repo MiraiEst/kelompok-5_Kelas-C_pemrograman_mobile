@@ -11,6 +11,8 @@ import '../widgets/app_text_field.dart';
 import '../widgets/buttons.dart';
 import '../widgets/common.dart';
 import '../widgets/status_pill.dart';
+import '../widgets/brand_form_theme.dart';
+import '../widgets/section_header.dart';
 
 /// Address card used in Checkout, Orders and the address list.
 class AddressCard extends StatelessWidget {
@@ -25,13 +27,7 @@ class AddressCard extends StatelessWidget {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(AppRadius.card),
-        border: Border.all(
-          color: selected ? AppColors.primary : AppColors.line,
-          width: selected ? 2 : 1,
-        ),
-      ),
+      decoration: brandCardDecoration(selected: selected),
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -104,13 +100,17 @@ class AddressesScreen extends ConsumerWidget {
       }
     }
 
-    return Scaffold(
-      appBar: AppBar(title: Text(selectMode ? context.l10n.chooseAddress : context.l10n.addresses)),
+    return BrandScaffold(
+      appBar: brandAppBar(
+        context,
+        Text(selectMode ? context.l10n.chooseAddress : context.l10n.addresses),
+      ),
       body: switch (addresses) {
         AsyncValue(:final value?) when value.isEmpty => EmptyState(
           icon: Icons.location_on_outlined,
           text: context.l10n.noAddresses,
           action: PrimaryButton(
+            color: AppColors.ocean,
             label: context.l10n.addAddress,
             expand: false,
             onPressed: () => context.push('/addresses/edit'),
@@ -133,6 +133,7 @@ class AddressesScreen extends ConsumerWidget {
                       address: a,
                       trailing: PopupMenuButton<String>(
                         tooltip: context.l10n.addressOptions,
+                        iconColor: AppColors.ocean,
                         onSelected: (v) => menu(a, v),
                         itemBuilder: (_) => [
                           PopupMenuItem(value: 'edit', child: Text(context.l10n.edit)),
@@ -147,6 +148,7 @@ class AddressesScreen extends ConsumerWidget {
               ),
             const SizedBox(height: 8),
             SecondaryButton(
+              color: AppColors.ocean,
               label: context.l10n.addAddress,
               icon: Icons.add,
               onPressed: () => context.push('/addresses/edit'),
@@ -225,9 +227,10 @@ class _AddressFormScreenState extends ConsumerState<AddressFormScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(
-        title: Text(widget.address == null ? context.l10n.addAddress : context.l10n.editAddress),
+    return BrandScaffold(
+      appBar: brandAppBar(
+        context,
+        Text(widget.address == null ? context.l10n.addAddress : context.l10n.editAddress),
       ),
       body: Form(
         key: _form,
@@ -243,7 +246,7 @@ class _AddressFormScreenState extends ConsumerState<AddressFormScreen> {
             AppTextField(
               label: context.l10n.phoneNumber,
               controller: _phone,
-              hint: '08xx xxxx xxxx',
+              hint: '08xx-xxxx-xxxx',
               keyboardType: TextInputType.phone,
               inputFormatters: [FilteringTextInputFormatter.allow(RegExp(r'[0-9 ]'))],
               validator: (v) => RegExp(r'^08\d{8,11}$').hasMatch((v ?? '').replaceAll(' ', ''))
@@ -291,12 +294,17 @@ class _AddressFormScreenState extends ConsumerState<AddressFormScreen> {
             const SizedBox(height: 8),
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
-              title: Text(context.l10n.useAsDefaultAddress),
+              title: Text(context.l10n.useAsDefaultAddress, style: brandFieldLabel),
               value: _default,
               onChanged: (v) => setState(() => _default = v),
             ),
             const SizedBox(height: 16),
-            PrimaryButton(label: context.l10n.saveAddress, loading: _busy, onPressed: _save),
+            PrimaryButton(
+              color: AppColors.ocean,
+              label: context.l10n.saveAddress,
+              loading: _busy,
+              onPressed: _save,
+            ),
           ],
         ),
       ),

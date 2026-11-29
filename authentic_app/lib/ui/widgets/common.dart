@@ -20,13 +20,9 @@ class ListingImage extends StatelessWidget {
     this.fit = BoxFit.cover,
     this.borderRadius,
     this.semanticLabel,
-    this.shadow = false,
   });
 
   final String? url;
-
-  /// Soft drop shadow under the photo (cards in the mobile design).
-  final bool shadow;
 
   /// Square size (shortcut for width = height = size).
   final double? size;
@@ -66,18 +62,6 @@ class ListingImage extends StatelessWidget {
           );
     final r = borderRadius;
     if (r != null) image = ClipRRect(borderRadius: r, child: image);
-    if (shadow) {
-      image = DecoratedBox(
-        decoration: BoxDecoration(
-          color: AppColors.background,
-          borderRadius: r,
-          boxShadow: const [
-            BoxShadow(color: AppColors.shadow, blurRadius: 4, offset: Offset(1, 2)),
-          ],
-        ),
-        child: image,
-      );
-    }
     return image;
   }
 }
@@ -249,12 +233,16 @@ class RoundIconButton extends StatelessWidget {
     required this.tooltip,
     required this.onPressed,
     this.filled = true,
+    this.color,
   });
 
   final IconData icon;
   final String tooltip;
   final VoidCallback? onPressed;
   final bool filled;
+
+  /// Icon colour; when set the button also gets a thin grey ring.
+  final Color? color;
 
   @override
   Widget build(BuildContext context) => IconButton(
@@ -263,10 +251,11 @@ class RoundIconButton extends StatelessWidget {
     icon: Icon(icon, size: 22),
     style: IconButton.styleFrom(
       backgroundColor: filled ? AppColors.background : null,
-      foregroundColor: AppColors.ink,
+      foregroundColor: color ?? AppColors.ink,
       fixedSize: const Size(AppSizes.touchTarget, AppSizes.touchTarget),
       shadowColor: AppColors.shadow,
-      elevation: filled ? 1 : 0,
+      elevation: filled && color == null ? 1 : 0,
+      side: color == null ? null : const BorderSide(color: AppColors.line),
     ),
   );
 }
@@ -275,4 +264,22 @@ void showSnack(BuildContext context, String message, {SnackBarAction? action}) {
   ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
     ..showSnackBar(SnackBar(content: Text(message), action: action));
+}
+
+/// Square product photo on a white rounded card with a soft shadow.
+class PhotoCard extends StatelessWidget {
+  const PhotoCard({super.key, required this.url, required this.size, this.radius = 10});
+  final String? url;
+  final double size;
+  final double radius;
+
+  @override
+  Widget build(BuildContext context) => DecoratedBox(
+    decoration: BoxDecoration(
+      color: AppColors.background,
+      borderRadius: BorderRadius.circular(radius),
+      boxShadow: const [BoxShadow(color: Color(0x29000000), blurRadius: 4, offset: Offset(0, 2))],
+    ),
+    child: ListingImage(url: url, size: size, borderRadius: BorderRadius.circular(radius)),
+  );
 }

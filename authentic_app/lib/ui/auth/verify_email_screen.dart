@@ -10,6 +10,7 @@ import '../theme/app_theme.dart';
 import '../widgets/buttons.dart';
 import '../widgets/common.dart';
 import 'auth_widgets.dart';
+import '../widgets/brand_form_theme.dart';
 
 /// Shown to email/password users until they click the link in the email.
 class VerifyEmailScreen extends ConsumerStatefulWidget {
@@ -64,16 +65,24 @@ class _VerifyEmailScreenState extends ConsumerState<VerifyEmailScreen> {
   @override
   Widget build(BuildContext context) {
     final email = ref.watch(authStateProvider).value?.email ?? context.l10n.yourEmail;
-    return Scaffold(
+    return BrandScaffold(
       body: AuthBody(
         children: [
-          const Center(child: Icon(Icons.mark_email_unread_outlined, size: 64)),
+          const Center(
+            child: Icon(Icons.mark_email_unread_outlined, size: 64, color: AppColors.brandBright),
+          ),
           const SizedBox(height: 16),
           AuthHeading(title: context.l10n.verifyTitle, subtitle: context.l10n.verifyBody(email)),
           const SizedBox(height: 32),
-          PrimaryButton(label: context.l10n.iveVerified, loading: _checking, onPressed: _check),
+          PrimaryButton(
+            color: AppColors.ocean,
+            label: context.l10n.iveVerified,
+            loading: _checking,
+            onPressed: _check,
+          ),
           const SizedBox(height: 12),
           SecondaryButton(
+            color: AppColors.ocean,
             label: _wait > 0 ? context.l10n.resendEmailIn(_wait) : context.l10n.resendEmail,
             onPressed: _wait > 0 ? null : _resend,
           ),

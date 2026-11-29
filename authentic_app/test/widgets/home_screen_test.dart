@@ -1,7 +1,6 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:imagi_auction/data/api/catalog_api.dart';
 import 'package:imagi_auction/domain/models/listing.dart';
 import 'package:imagi_auction/providers/providers.dart';
 import 'package:imagi_auction/ui/home/home_screen.dart';
@@ -21,7 +20,6 @@ void main() {
     authStateProvider.overrideWith((ref) => Stream<User?>.value(null)),
     homeFeedProvider.overrideWith((ref) => Stream.value((items: feed ?? listings, hasMore: false))),
     endingSoonProvider.overrideWith((ref) => Stream.value(listings)),
-    categoriesProvider.overrideWith((ref) async => CatalogApi.fallbackCategories),
     unreadCountProvider.overrideWithValue(3),
   ];
 
@@ -31,13 +29,13 @@ void main() {
     await pumpApp(tester, const HomeScreen(), overrides: overrides());
     await tester.pump();
 
-    expect(find.text('Authentic'), findsOneWidget);
+    expect(find.bySemanticsLabel('Authentic'), findsOneWidget);
     expect(find.text('Search auctions'), findsOneWidget);
     expect(find.text('Hot deals'), findsOneWidget);
     expect(find.text('All auctions'), findsOneWidget);
     expect(find.byType(AuctionGridCard), findsNWidgets(2));
     expect(find.byType(EndingSoonCard), findsNWidgets(2));
-    // Once in "Hot deals" (cards show the title, per design) and once in the grid.
+    // Shown in both "Hot deals" and the grid.
     expect(find.text('Mechanical keyboard'), findsNWidgets(2));
     expect(find.text('Sell'), findsOneWidget);
     expect(find.byTooltip('Notifications, 3 unread'), findsOneWidget);
